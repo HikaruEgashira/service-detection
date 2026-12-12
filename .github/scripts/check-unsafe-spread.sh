@@ -17,7 +17,7 @@ search_pattern() {
       --glob '**/*.ts' --glob '**/*.tsx' --glob '**/*.js' \
       --glob '!**/node_modules/**' --glob '!**/*.test.*' --glob '!**/*.spec.*' \
       --glob '!**/dist/**' --glob '!**/.output/**' --glob '!**/.wxt-dev/**' \
-      -n 2>/dev/null || true
+      -n . 2>/dev/null || true
   else
     grep -rPn "$pattern" \
       --include='*.ts' --include='*.tsx' --include='*.js' \
