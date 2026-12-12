@@ -10,13 +10,13 @@ const manifest = JSON.parse(readFileSync(new URL('../../package.json', import.me
 function pnpm(cwd, args) {
   const result = spawnSync('pnpm', args, { cwd, encoding: 'utf8' });
   assert.ifError(result.error);
-  return { status: result.status, output: result.stdout + result.stderr };
+  return { status: result.status, stdout: result.stdout, output: result.stdout + result.stderr };
 }
 
 test('lockfile generation uses the pinned CI pnpm version', () => {
   const result = pnpm(new URL('../..', import.meta.url), ['--version']);
   assert.equal(result.status, 0, result.output);
-  assert.equal(`pnpm@${result.output.trim()}`, manifest.packageManager);
+  assert.equal(`pnpm@${result.stdout.trim()}`, manifest.packageManager);
 });
 
 test('repair restores override consistency without installing dependencies', async (t) => {
