@@ -2,30 +2,31 @@ CASB/Browser Security
 
 ## 構造
 
-### libztbs — Zero Trust Browser Security（`packages/`）
+### libztbs — Zero Trust Browser Security（`packages/core/`）
 
 ゼロトラストブラウザセキュリティの完全な基盤ライブラリ。
 libztbsだけでブラウザセキュリティ拡張機能を構築可能。
+npmパッケージは`libztbs`の1つで、各モジュールは`libztbs/<module>`からimportする。
 
 #### コアドメイン
-- `packages/types/` - コア型定義（@libztbs/types）
-- `packages/detectors/` - CASBドメイン：サービス検出、認証検出（@libztbs/detectors）
-- `packages/csp/` - CSP監査：違反検出、ポリシー生成（@libztbs/csp）
-- `packages/nrd/` - NRD検出アルゴリズム（@libztbs/nrd）
-- `packages/typosquat/` - タイポスクワット検出アルゴリズム（@libztbs/typosquat）
-- `packages/ai-detector/` - AI検出・DLPアルゴリズム（@libztbs/ai-detector）
-- `packages/alerts/` - Posture/Policy/Alertセキュリティ基盤（@libztbs/alerts）
-- `packages/battacker/` - ブラウザ防御耐性テスト（@libztbs/battacker）
-- `packages/data-export/` - セキュリティデータエクスポート（@libztbs/data-export）
-- `packages/extension-analyzers/` - 拡張機能分析：リスク評価・統計分析・DoH監視（@libztbs/extension-analyzers）
-- `packages/main-world-hooks/` - メインワールドセキュリティフック：API監視・フィンガープリント検出（@libztbs/main-world-hooks）
+- `packages/core/src/types/` - コア型定義（libztbs/types）
+- `packages/core/src/detectors/` - CASBドメイン：サービス検出、認証検出（libztbs/detectors）
+- `packages/core/src/csp/` - CSP監査：違反検出、ポリシー生成（libztbs/csp）
+- `packages/core/src/nrd/` - NRD検出アルゴリズム（libztbs/nrd）
+- `packages/core/src/typosquat/` - タイポスクワット検出アルゴリズム（libztbs/typosquat）
+- `packages/core/src/ai-detector/` - AI検出・DLPアルゴリズム（libztbs/ai-detector）
+- `packages/core/src/alerts/` - Posture/Policy/Alertセキュリティ基盤（libztbs/alerts）
+- `packages/core/src/battacker/` - ブラウザ防御耐性テスト（libztbs/battacker）
+- `packages/core/src/data-export/` - セキュリティデータエクスポート（libztbs/data-export）
+- `packages/core/src/extension-analyzers/` - 拡張機能分析：リスク評価・統計分析・DoH監視（libztbs/extension-analyzers）
+- `packages/core/src/main-world-hooks/` - メインワールドセキュリティフック：API監視・フィンガープリント検出（libztbs/main-world-hooks）
 
 #### 拡張機能ランタイム
-- `packages/extension-runtime/` - 拡張機能ランタイム（@libztbs/extension-runtime）
-- `packages/background-services/` - バックグラウンドサービス（@libztbs/background-services）
-- `packages/extension-network-service/` - ネットワーク監視・DNR管理（@libztbs/extension-network-service）
-- `packages/extension-enterprise/` - エンタープライズ機能（@libztbs/extension-enterprise）
-- `packages/debug-bridge/` - デバッグブリッジ（@libztbs/debug-bridge）
+- `packages/core/src/extension-runtime/` - 拡張機能ランタイム（libztbs/extension-runtime）
+- `packages/core/src/background-services/` - バックグラウンドサービス（libztbs/background-services）
+- `packages/core/src/extension-network-service/` - ネットワーク監視・DNR管理（libztbs/extension-network-service）
+- `packages/core/src/extension-enterprise/` - エンタープライズ機能（libztbs/extension-enterprise）
+- `packages/core/src/debug-bridge/` - デバッグブリッジ（libztbs/debug-bridge）
 
 ### pleno-audit アプリケーション（`app/`）
 
@@ -38,14 +39,14 @@ libztbsのフロントエンド実装。UIのみ。
 - `app/website/` - プロダクトWebサイト
 - `app/debugger/` - 拡張機能デバッガーCLI
 
-詳細は各パッケージの`index.ts`を参照。
+詳細は各モジュールの`index.ts`を参照。
 
 ## ロギング
 
 `console.*`の代わりに`createLogger`を使用する
 
 ```typescript
-import { createLogger } from "@libztbs/extension-runtime";
+import { createLogger } from "libztbs/extension-runtime";
 
 const logger = createLogger("module-name");
 
@@ -64,9 +65,9 @@ dashboard.html, popup.htmlはbrowser操作不可。
 # Backgroundで開発環境を起動
 pnpm dev
 
-# 別プロセスでブラウザ操作
-pnpm --filter @pleno-audit/debugger start browser open example.com
-pnpm --filter @pleno-audit/debugger start status
+# 別プロセスでブラウザ操作（`pnpm dev`のデバッグサーバーは9223番。CLIの既定は9222番）
+DEBUG_PORT=9223 pnpm --filter @pleno-audit/debugger start browser open example.com
+DEBUG_PORT=9223 pnpm --filter @pleno-audit/debugger start status
 ```
 
 実装完了後は必ず `pnpm build` でビルド確認すること。
