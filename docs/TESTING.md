@@ -50,7 +50,7 @@ pnpm -C app/battacker-e2e test
 
 ## カバレッジ閾値
 
-リスクに応じた段階的閾値を設定している。
+[Vitest の設定](../vitest.config.ts) にあるモジュール別閾値の抜粋。統合前の対象パスが残っているため、現行の `packages/core/src/<module>/` への適用は [#720](https://github.com/plenoai/pleno-audit/issues/720) で追跡している。
 
 | パッケージ | Lines | Functions | Branches | 理由 |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ Playwrightで拡張機能の統合テストを実行する。プロジェクト�
 | audit-integration | 3分 | 拡張ロード + フラッシュサイクル |
 | dnr-monitor | 3分 | 同上 |
 | defense-score | 3分 | 同上 |
-| browsertotal | 10分 | 外部ページのポーリング |
+| chromium | 10分 | `browsertotal-scan.ts` で外部ページをポーリング |
 | battacker | 10分 | 同上 |
 
 ## テスト追加ガイドライン
