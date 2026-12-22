@@ -50,6 +50,13 @@ pnpm --filter @pleno-audit/debugger start status
 pnpm --filter @pleno-audit/debugger start snapshot -p
 ```
 
+`pnpm dev` でリポジトリ全体を起動した場合、デバッグサーバーは 9223 番で待ち受けます。別のターミナルから CLI を実行する際は `DEBUG_PORT=9223` を指定してください。
+
+```bash
+DEBUG_PORT=9223 pnpm --filter @pleno-audit/debugger start status
+DEBUG_PORT=9223 pnpm --filter @pleno-audit/debugger start snapshot -p
+```
+
 ## コマンド一覧
 
 ```bash
@@ -65,14 +72,11 @@ pleno-debug storage clear -y    # クリア
 
 # データ取得
 pleno-debug services list       # 検出済みサービス一覧
-pleno-debug events list -n 20   # イベントログ
-pleno-debug events count        # イベント数
 
 # 拡張操作
 pleno-debug message <type> [data]  # 任意のメッセージ送信
 
 # 監視
-pleno-debug watch events        # イベントをリアルタイム監視
 pleno-debug watch storage       # ストレージ変更監視
 ```
 

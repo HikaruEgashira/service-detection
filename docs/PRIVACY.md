@@ -13,15 +13,16 @@ Pleno Auditは**プライバシーファースト**の設計思想に基づい�
 
 ### 収集するデータ
 
-Pleno Auditは以下のデータを**端末内でのみ**収集・保存します：
+Pleno Audit は以下のデータを端末内で扱います。
 
 | データ種別 | 目的 | 保存場所 |
 |-----------|------|---------|
-| CSP違反ログ | セキュリティ監視 | IndexedDB (ローカル) |
-| ネットワークリクエスト | 脅威検出 | IndexedDB (ローカル) |
-| AIプロンプト | Shadow AI検出 | IndexedDB (ローカル) |
-| サービス検出情報 | CASB機能 | chrome.storage.local |
-| イベントログ | 監査証跡 | IndexedDB (ローカル) |
+| CSP 違反とネットワークリクエストの明細 | 動作中のセキュリティ監視 | メモリ内のバッファー |
+| 生成した CSP ポリシー | CSP 設定の提案 | chrome.storage.local |
+| サービス検出情報と通信先ドメインの集約 | CASB 機能 | chrome.storage.local |
+| ポリシーとアラート | リスク判定と通知 | 拡張機能のローカルストレージ |
+
+保存モデルの設計は [ADR-051](adr/051-deprecate-parquet-storage.md) と [ADR-053](adr/053-abolish-event-log-adopt-evidence-posture.md) を参照してください。
 
 ### 外部送信しないデータ
 

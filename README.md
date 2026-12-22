@@ -21,8 +21,8 @@ Personal `#Browser Security` `#BDR` `#CASB` `#ZTBS`
 ## インストール
 
 1. [Releases](https://github.com/plenoai/pleno-audit/releases)から最新版をダウンロード
-   - pleno-audit.zip: メイン拡張機能
-   - pleno-battacker.zip: 防御耐性テストツール
+   - `pleno-audit-chrome.zip` / `pleno-audit-firefox.zip`（メイン拡張機能）
+   - `pleno-battacker-chrome.zip` / `pleno-battacker-firefox.zip`（防御耐性テストツール）
 2. ダウンロードしたzipファイルを展開
 3. Chrome で `chrome://extensions` を開く
 4. 右上の「デベロッパーモード」を有効にする

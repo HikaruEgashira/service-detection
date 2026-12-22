@@ -46,10 +46,12 @@ PLENO_PATH="$STORAGE_BASE/<extension-id>"
 
 | キー | 説明 |
 |------|------|
-| `extensionRequests` | 拡張機能ネットワークリクエスト `{domain, extensionId, extensionName, method, url, timestamp}[]` |
-| `doHRequests` | DoH検出 `{domain, detectionMethod, url, initiator, blocked}[]` |
-| `cspReports` | CSP違反レポート |
-| `services` | 検出サービス `{[domain]: {cookies, privacyPolicyUrl, termsOfServiceUrl, hasLoginPage}}` |
+| `services` | ドメイン別の検出サービス情報 |
+| `serviceConnections` | サービス別に集約した通信先ドメイン |
+| `extensionConnections` | 拡張機能別に集約した通信先ドメイン |
+| `generatedCSPPolicy` | 観測した違反をもとに生成した CSP ポリシー |
+
+リクエストと CSP 違反の明細は実行中のメモリに保持される。保存モデルの経緯は [ADR-051](../../../docs/adr/051-deprecate-parquet-storage.md) と [ADR-053](../../../docs/adr/053-abolish-event-log-adopt-evidence-posture.md) を参照。
 
 ### セキュリティテスト
 
@@ -63,7 +65,6 @@ PLENO_PATH="$STORAGE_BASE/<extension-id>"
 |------|------|
 | `aiMonitorConfig` | AIプロンプト監視 `{enabled, capturePrompts, captureResponses}` |
 | `blockingConfig` | ブロッキング設定 `{blockNRDLogin, blockTyposquat, blockHighRiskExtension}` |
-| `extensionMonitorConfig` | 拡張機能監視 `{enabled, maxStoredRequests}` |
 | `nrdConfig` | NRD検出 `{thresholdDays, rdapTimeout}` |
 | `forecastConfig` | 予測 `{forecastDays, trendThreshold}` |
 | `themeMode` | テーマ `"light" | "dark" | "system"` |
@@ -91,14 +92,11 @@ cat "$PLENO_PATH"/*.log | strings | head -200
 # 設定値一覧
 cat "$PLENO_PATH"/*.log | strings | rg "Config"
 
-# ネットワーク監視データ
-cat "$PLENO_PATH"/*.log | strings | rg "extensionRequests" -A 2
+# 保存された通信先の集約キー
+cat "$PLENO_PATH"/*.log | strings | rg "serviceConnections|extensionConnections"
 
 # サービス検出（ドメイン一覧）
 cat "$PLENO_PATH"/*.log | strings | rg -o '"domain":"[^"]+"' | sort -u
-
-# DoH検出
-cat "$PLENO_PATH"/*.log | strings | rg "doHRequests" -A 2
 
 # Battacker結果
 cat "$PLENO_PATH"/*.log | strings | rg "battacker_lastResult" -A 10
@@ -128,8 +126,6 @@ cat "$PLENO_PATH"/*.log | strings | rg '"hasLoginPage":true'
 4. **設定デバッグ** - 各種Config値の状態確認
 
 ## 注意
-
-- IndexedDB（parquet-storage）は別パスに保存される
 
 ### 機密データの取り扱い
 

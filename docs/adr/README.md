@@ -20,9 +20,11 @@
 | [032](./032-extensions-analysis-tab.md) | 拡張機能分析タブのOSS移行 | Accepted |
 | [033](./033-unlimited-storage-for-zta.md) | ZTA監査証跡のためのunlimitedStorage採用 | Accepted |
 | [034](./034-network-monitor.md) | Network Monitor - 全ネットワークリクエスト監視 | Accepted |
-| [048](./048-lib-to-packages-migration.md) | lib/原則禁止とpackages/移行方針 | Accepted |
+| [048](./048-lib-to-packages-migration.md) | lib/原則禁止とpackages/移行方針 | Superseded by ADR-054 |
 | [049](./049-disable-main-world-hooks.md) | Main Worldを最小化し非同期キュー制御で負荷を抑える | Accepted |
 | [050](./050-event-timestamp-source-of-truth.md) | イベント時刻の単一責務化 | Accepted |
 | [051](./051-deprecate-parquet-storage.md) | parquet-storage廃止とposture/policy/alertストレージモデル | Accepted |
 | [052](./052-extension-connection-tracking-limitation.md) | 他の拡張機能のネットワーク通信は観測不可 | Accepted |
+| [053](./053-abolish-event-log-adopt-evidence-posture.md) | EventLog廃止 — Posture/Policy/Alertモデルへの転換 | Accepted |
 | [054](./054-libztbs-extraction.md) | libztbs — ゼロトラストブラウザ基盤の分離 | Accepted |
+| [055](./055-fp-reduction-strategy.md) | FP削減戦略 | Accepted |
