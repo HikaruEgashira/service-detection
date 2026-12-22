@@ -4,6 +4,8 @@
 
 Accepted (Supersedes ADR-048)
 
+**現状（2026-12-23）**　[#401](https://github.com/plenoai/pleno-audit/pull/401) で各モジュールを単一の npm パッケージ [`libztbs`](../../packages/core/package.json) に統合した。実装は `packages/core/src/<module>/` にあり、利用側は `libztbs/<module>` から import する。以下の Decision は決定当時の構成を示す。
+
 ## Context
 
 libghostty（Ghosttyのターミナルエミュレーション基盤ライブラリ）の思想に触発された設計判断である。

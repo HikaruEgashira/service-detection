@@ -53,7 +53,9 @@ PLENO_PATH="$STORAGE_BASE/<extension-id>"
 
 リクエストと CSP 違反の明細は実行中のメモリに保持される。保存モデルの経緯は [ADR-051](../../../docs/adr/051-deprecate-parquet-storage.md) と [ADR-053](../../../docs/adr/053-abolish-event-log-adopt-evidence-posture.md) を参照。
 
-### セキュリティテスト
+### セキュリティテスト（Battacker 拡張）
+
+テスト結果は Battacker 拡張の ID に対応する別の保存領域にある。chrome://extensions で両方の ID を確認し、Pleno Audit の `PLENO_PATH` と区別する。
 
 | キー | 説明 |
 |------|------|
@@ -64,9 +66,7 @@ PLENO_PATH="$STORAGE_BASE/<extension-id>"
 | キー | 説明 |
 |------|------|
 | `aiMonitorConfig` | AIプロンプト監視 `{enabled, capturePrompts, captureResponses}` |
-| `blockingConfig` | ブロッキング設定 `{blockNRDLogin, blockTyposquat, blockHighRiskExtension}` |
 | `nrdConfig` | NRD検出 `{thresholdDays, rdapTimeout}` |
-| `forecastConfig` | 予測 `{forecastDays, trendThreshold}` |
 | `themeMode` | テーマ `"light" | "dark" | "system"` |
 
 ## 分析コマンド
@@ -99,7 +99,8 @@ cat "$PLENO_PATH"/*.log | strings | rg "serviceConnections|extensionConnections"
 cat "$PLENO_PATH"/*.log | strings | rg -o '"domain":"[^"]+"' | sort -u
 
 # Battacker結果
-cat "$PLENO_PATH"/*.log | strings | rg "battacker_lastResult" -A 10
+BATTACKER_PATH="$STORAGE_BASE/<battacker-extension-id>"
+cat "$BATTACKER_PATH"/*.log | strings | rg "battacker_lastResult" -A 10
 ```
 
 ### 詳細抽出
