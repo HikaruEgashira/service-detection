@@ -34,9 +34,6 @@ pnpm lint
 4. Ensure linting passes: `pnpm lint`
 5. Submit a pull request to `main`
 
-For Dependabot lockfile mismatches and superseded updates, follow the
-[dependency update procedure](docs/dependency-updates.md).
-
 ## Commit Messages
 
 We use [Conventional Commits](https://www.conventionalcommits.org/):
