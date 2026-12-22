@@ -69,8 +69,10 @@ Stryker.jsを使用して、nrdとtyposquatパッケージのテスト品質を�
 pnpm test:mutation
 ```
 
+Mutation testing はローカルで手動実行します。
+
 閾値:
-- **break**: 80% — これを下回るとCIが失敗
+- **break**: 80% — これを下回ると手動で実行したコマンドが失敗
 - **low**: 85% — 警告レベル
 - **high**: 95% — 目標レベル
 

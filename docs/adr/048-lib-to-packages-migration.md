@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-054](054-libztbs-extraction.md).
 
 ## Context
 
