@@ -50,7 +50,7 @@ pnpm -C app/battacker-e2e test
 
 ## カバレッジ閾値
 
-[Vitest の設定](../vitest.config.ts) にあるモジュール別閾値の抜粋。統合前の対象パスが残っているため、現行の `packages/core/src/<module>/` への適用は [#720](https://github.com/plenoai/pleno-audit/issues/720) で追跡している。
+[Vitest の設定](../vitest.config.ts) で `packages/core/src/<module>/**` に適用するモジュール別閾値の抜粋。
 
 | パッケージ | Lines | Functions | Branches | 理由 |
 |---|---|---|---|---|
