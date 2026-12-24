@@ -19,62 +19,62 @@ export default defineConfig({
       exclude: ["**/*.test.ts", "**/*.spec.ts", "**/index.ts"],
       thresholds: {
         // Per-package thresholds: detection packages hold 90%+, others ratcheted to current levels
-        "packages/nrd/src/**": {
+        "packages/core/src/nrd/**": {
           lines: 95,
           functions: 95,
           branches: 95,
           statements: 95,
         },
-        "packages/typosquat/src/**": {
+        "packages/core/src/typosquat/**": {
           lines: 95,
           functions: 95,
           branches: 95,
           statements: 95,
         },
-        "packages/detectors/src/**": {
+        "packages/core/src/detectors/**": {
           lines: 90,
           functions: 90,
           branches: 85,
           statements: 90,
         },
-        "packages/ai-detector/src/**": {
+        "packages/core/src/ai-detector/**": {
           lines: 70,
           functions: 70,
           branches: 60,
           statements: 70,
         },
-        "packages/data-export/src/**": {
+        "packages/core/src/data-export/**": {
           lines: 75,
           functions: 65,
           branches: 65,
           statements: 75,
         },
-        "packages/extension-runtime/src/**": {
+        "packages/core/src/extension-runtime/**": {
           lines: 65,
           functions: 70,
           branches: 65,
           statements: 65,
         },
         // Ratcheted to current coverage (5% floor below actuals) — raise as tests are added
-        "packages/csp/src/**": {
+        "packages/core/src/csp/**": {
           lines: 75,
           functions: 55,
           branches: 55,
           statements: 75,
         },
-        "packages/alerts/src/**": {
+        "packages/core/src/alerts/**": {
           lines: 70,
           functions: 45,
           branches: 45,
           statements: 70,
         },
-        "packages/extension-analyzers/src/**": {
+        "packages/core/src/extension-analyzers/**": {
           lines: 75,
           functions: 70,
           branches: 75,
           statements: 75,
         },
-        "packages/main-world-hooks/src/**": {
+        "packages/core/src/main-world-hooks/**": {
           lines: 5,
           functions: 5,
           branches: 5,
